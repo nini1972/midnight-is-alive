@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040711" />
+  <meta name="description" content="Sixty seconds between 2026 and 2027. An intimate, interactive New Year's film." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MIDNIGHT IS ALIVE" />
+  <meta property="og:description" content="Sixty seconds between two years. Best experienced slowly, with sound." />
+  <meta property="og:url" content="https://nini1972.github.io/midnight-is-alive/" />
+  <meta property="og:image" content="https://nini1972.github.io/midnight-is-alive/assets/memory-photo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MIDNIGHT IS ALIVE" />
+  <meta name="twitter:description" content="Sixty seconds between two years. Best experienced slowly, with sound." />
+  <meta name="twitter:image" content="https://nini1972.github.io/midnight-is-alive/assets/memory-photo.jpg" />
+  <title>MIDNIGHT IS ALIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage" class="stage" aria-label="Midnight Is Alive — an interactive cinematic experience">
+    <!-- Layer 0: WebGL2 atmospheric sky, clouds, light bending, horizon & dawn -->
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Layer 1-6: Stars, skyline, frozen fireworks, snow, Midnight, frost glass, window interior -->
+    <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+    <!-- Cinema breathing letterbox bars -->
+    <div class="letterbox letterbox-top" aria-hidden="true"></div>
+    <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+    <!-- Subtle top-left movement timestamp whisper -->
+    <div id="clock-whisper" class="clock-whisper" aria-live="polite"></div>
+
+    <!-- Optional ambient live countdown to real midnight (top-right whisper) -->
+    <button id="real-midnight-toggle" class="corner-whisper" type="button" title="Toggle quiet live countdown to local midnight">
+      <span id="real-midnight-label"></span>
+    </button>
+
+    <!-- Subtle frosted poetic caption / narration layer -->
+    <div id="poetry-layer" class="poetry-layer" aria-live="polite">
+      <p id="poetry-line" class="poetry-line"></p>
+      <p id="poetry-sub" class="poetry-sub"></p>
+    </div>
+
+    <!-- Gentle interactive ring / breath cue (only shown when softly invited) -->
+    <div id="touch-cue" class="touch-cue" aria-hidden="true">
+      <span class="touch-cue-ring"></span>
+      <span id="touch-cue-label" class="touch-cue-label"></span>
+    </div>
+
+    <!-- Movement II: optional frost-writing input (bare text directly on the glass) -->
+    <div id="offering-layer" class="offering-layer">
+      <button id="offering-trigger" class="offering-trigger" type="button">
+        leave one unfinished feeling on the glass
+      </button>
+      <form id="offering-form" class="offering-form" autocomplete="off">
+        <input
+          id="offering-input"
+          class="offering-input"
+          type="text"
+          maxlength="68"
+          placeholder="write it quietly, then press enter…"
+          aria-label="Write one unfinished feeling to release into midnight"
+        />
+        <div class="offering-actions">
+          <button type="submit" class="offering-hint">release</button>
+          <button type="button" id="offering-cancel" class="offering-hint">never mind</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Floating whispered ember phrase near cursor in Movement II -->
+    <div id="ember-whisper" class="ember-whisper" aria-hidden="true"></div>
+
+    <!-- Closing whisper screen layer (appears in quiet dawn light) -->
+    <div id="closing-whisper" class="closing-whisper" aria-live="polite">
+      <p class="closing-quote">“Somewhere, a clock strikes midnight.<br />But this time, it sounds almost like a heartbeat.”</p>
+      <p class="closing-years">2026 &nbsp;·&nbsp; 2027</p>
+    </div>
+
+    <!-- Prelude / Opening Threshold -->
+    <div id="prelude" class="prelude">
+      <div class="prelude-inner">
+        <p class="prelude-date">December 31, 2026 &nbsp;·&nbsp; 23:59:58</p>
+        <h1 class="prelude-title">MIDNIGHT IS ALIVE</h1>
+        <p class="prelude-subtitle">Sixty seconds between two years.</p>
+        <div class="prelude-actions">
+          <button id="start-sound" class="prelude-btn prelude-btn-primary" type="button">
+            Begin with sound
+          </button>
+          <button id="start-silent" class="prelude-btn prelude-btn-quiet" type="button">
+            Enter in silence
+          </button>
+        </div>
+        <p id="prelude-note" class="prelude-note">Best experienced slowly, in a quiet room.</p>
+      </div>
+    </div>
+
+    <!-- Ultra-minimal ghost controls (reveal only when hovering near bottom edge) -->
+    <nav id="ghost-controls" class="ghost-controls" aria-label="Experience controls">
+      <div class="chapter-dots" role="tablist" aria-label="Movements">
+        <button class="chapter-dot" data-chapter="0" title="I — 23:59:58" aria-label="Movement I: 23:59:58"></button>
+        <button class="chapter-dot" data-chapter="1" title="II — The Gathering" aria-label="Movement II: The Gathering"></button>
+        <button class="chapter-dot" data-chapter="2" title="III — The Whisper" aria-label="Movement III: The Whisper"></button>
+        <button class="chapter-dot" data-chapter="3" title="IV — The Invitation" aria-label="Movement IV: The Invitation"></button>
+        <button class="chapter-dot" data-chapter="4" title="V — The Hesitation" aria-label="Movement V: The Hesitation"></button>
+        <button class="chapter-dot" data-chapter="5" title="VI — The Release" aria-label="Movement VI: The Release"></button>
+        <button class="chapter-dot" data-chapter="6" title="VII — Morning" aria-label="Movement VII: Morning"></button>
+      </div>
+      <div class="control-links">
+        <button id="btn-pause" class="ghost-link" type="button">Pause</button>
+        <button id="btn-audio" class="ghost-link" type="button">Sound on</button>
+        <button id="btn-text" class="ghost-link" type="button">Words on</button>
+        <button id="btn-replay" class="ghost-link" type="button">Return to 23:59:58</button>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module" src="js/story.js"></script>
+</body>
+</html>
